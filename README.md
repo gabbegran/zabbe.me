@@ -4,5 +4,5 @@
 [zabbe.me](http://zabbe.me)
 </h3>
 <h3 align="center">
-Contact **gabbegran@proton.me**
+Contact <b>gabbegran@proton.me</b>
 </h3>
