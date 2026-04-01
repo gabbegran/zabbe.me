@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Za66e Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="grain"></div>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <div class="bg-container">
+        <div class="bg-blob" id="blob1"></div>
+        <div class="bg-blob" id="blob2"></div>
+    </div>
+
+    <nav class="nav-dock">
+        <a href="#hero" class="nav-item">Home</a>
+        <a href="#work" class="nav-item">Work</a>
+        <a href="#contact" class="nav-item">Contact</a>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-label">Za66e - Developer</div>
+        <h1 id="title">HOME PAGE</h1>
+        <p class="hero-description">Here you can find my projects and my skills.</p>
+        <div class="hero-cta">
+            <button class="ios-btn" id="main-cta">Explore my work</button>
+        </div>
+    </section>
+
+    <section class="projects" id="work">
+        <div class="projects-header">
+            <div class="section-label">SELECTED WORK</div>
+            <div class="projects-actions">
+                <button class="ios-btn ios-btn--sm" id="add-project-btn" type="button">Add project</button>
+            </div>
+        </div>
+        <div class="projects-grid-wrap">
+            <div class="projects-grid" id="projects-grid">
+            <div class="project-card-wrapper">
+                <a href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener noreferrer" class="project-card">
+                    <div class="project-image" style="--favicon-url: url('https://www.google.com/s2/favicons?sz=512&domain_url=https://tailscale.com');">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Tailscale Dashboard</h3>
+                        <p class="project-description">Secure network management dashboard for monitoring and controlling all connected machines across my private network.</p>
+                        <div class="project-tags">
+                            <span class="tag">NETWORKING</span>
+                            <span class="tag">VPN</span>
+                            <span class="tag">ADMIN</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="project-card-wrapper">
+                <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" class="project-card">
+                    <div class="project-image" style="--favicon-url: url('https://www.google.com/s2/favicons?sz=512&domain_url=https://unsplash.com');">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Unsplash Collection</h3>
+                        <p class="project-description">Curated collection of high-quality photography and visual inspiration for creative projects and design work.</p>
+                        <div class="project-tags">
+                            <span class="tag">PHOTOGRAPHY</span>
+                            <span class="tag">DESIGN</span>
+                            <span class="tag">RESOURCES</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="project-card-wrapper">
+                <a href="https://fmhy.net" target="_blank" rel="noopener noreferrer" class="project-card">
+                    <div class="project-image" style="--favicon-url: url('https://www.google.com/s2/favicons?sz=512&domain_url=https://fmhy.net');">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">FMHY Resources</h3>
+                        <p class="project-description">Comprehensive database of free media resources, tools, and entertainment content aggregated from across the web.</p>
+                        <div class="project-tags">
+                            <span class="tag">RESOURCES</span>
+                            <span class="tag">TOOLS</span>
+                            <span class="tag">DATABASE</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="project-card-wrapper">
+                <a href="https://1337x.to" target="_blank" rel="noopener noreferrer" class="project-card">
+                    <div class="project-image" style="--favicon-url: url('https://www.google.com/s2/favicons?sz=512&domain_url=https://1337x.to');">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">1337x Torrent Index</h3>
+                        <p class="project-description">Popular torrent indexing site for finding and downloading various types of content across different categories.</p>
+                        <div class="project-tags">
+                            <span class="tag">TORRENTS</span>
+                            <span class="tag">P2P</span>
+                            <span class="tag">INDEX</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="project-modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal="true"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+            <div class="modal-header">
+                <div class="modal-title" id="project-modal-title">Add project</div>
+                <button class="ios-btn ios-btn--sm" id="close-project-modal" type="button">Close</button>
+            </div>
+
+            <form id="project-form" class="modal-form">
+                <label class="field">
+                    <span class="field-label">Title</span>
+                    <input class="field-input" name="title" type="text" placeholder="My awesome project" required maxlength="80">
+                </label>
+
+                <label class="field">
+                    <span class="field-label">Description</span>
+                    <textarea class="field-input field-textarea" name="description" placeholder="What it does, why it’s cool…" required maxlength="220"></textarea>
+                </label>
+
+                <label class="field">
+                    <span class="field-label">Link</span>
+                    <input class="field-input" name="url" type="url" placeholder="https://example.com" required>
+                </label>
+
+                <label class="field">
+                    <span class="field-label">Tags (comma separated)</span>
+                    <input class="field-input" name="tags" type="text" placeholder="WEB, JS, UI">
+                </label>
+
+                <div class="modal-actions">
+                    <button class="ios-btn" type="submit">Add to website</button>
+                    <button class="ios-btn ios-btn--ghost" id="clear-saved-projects" type="button">Clear saved</button>
+                </div>
+                <p class="modal-hint">Projects you add here are saved in this browser (localStorage).</p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer" id="contact">
+        <div class="section-label">LET'S CONNECT</div>
+        <div class="footer-links">
+            <button class="ios-btn">Email</button>
+            <button class="ios-btn">Twitter</button>
+            <button class="ios-btn">GitHub</button>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <script>
+        // 1. Background Blob Animation
+        anime({
+            targets: '#blob1',
+            translateX: () => anime.random(-150, 150),
+            translateY: () => anime.random(-150, 150),
+            scale: [1, 1.2, 1],
+            duration: 15000,
+            direction: 'alternate',
+            loop: true,
+            easing: 'easeInOutSine'
+        });
+
+        anime({
+            targets: '#blob2',
+            translateX: () => anime.random(-150, 150),
+            translateY: () => anime.random(-150, 150),
+            scale: [1, 1.1, 1],
+            duration: 18000,
+            direction: 'alternate',
+            loop: true,
+            easing: 'easeInOutSine'
+        });
+
+        // 2. Dual Cursor System
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            // Main cursor
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            cursor.style.left = cursorX - 6 + 'px';
+            cursor.style.top = cursorY - 6 + 'px';
+
+            // Follower cursor
+            followerX += (mouseX - followerX) * 0.08;
+            followerY += (mouseY - followerY) * 0.08;
+            follower.style.left = followerX - 20 + 'px';
+            follower.style.top = followerY - 20 + 'px';
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor interactions - white dot grows on interactive elements
+        document.querySelectorAll('button, .project-card, .nav-item, .project-delete-btn').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(3)';
+                cursor.style.opacity = '0.6';
+                follower.style.transform = 'scale(1.5)';
+                follower.style.borderColor = 'rgba(255, 255, 255, 1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.opacity = '1';
+                follower.style.transform = 'scale(1)';
+                follower.style.borderColor = 'rgba(255, 255, 255, 0.8)';
+            });
+        });
+
+        // 3. iOS 26 Button Haptic Effect
+        document.querySelectorAll('.ios-btn').forEach(btn => {
+            btn.addEventListener('mousedown', function(e) {
+                // Squish effect
+                anime({
+                    targets: this,
+                    scale: 0.92,
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+
+                // Ripple
+                const ripple = document.createElement('div');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+                ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+
+                anime({
+                    targets: ripple,
+                    scale: [0, 2.5],
+                    opacity: [0.5, 0],
+                    duration: 800,
+                    easing: 'easeOutExpo',
+                    complete: () => ripple.remove()
+                });
+            });
+
+            btn.addEventListener('mouseup', function() {
+                anime({
+                    targets: this,
+                    scale: 1,
+                    duration: 500,
+                    easing: 'spring(1, 80, 10, 0)'
+                });
+            });
+        });
+
+        // 4. Hero Staggered Reveal
+        anime.timeline({
+            easing: 'easeOutExpo'
+        })
+        .add({
+            targets: '.hero-label',
+            opacity: [0, 1],
+            translateY: [30, 0],
+            duration: 1200,
+            delay: 300
+        })
+        .add({
+            targets: '#title',
+            opacity: [0, 1],
+            translateY: [50, 0],
+            duration: 1500
+        }, '-=800')
+        .add({
+            targets: '.hero-description',
+            opacity: [0, 1],
+            translateY: [30, 0],
+            duration: 1200
+        }, '-=1000')
+        .add({
+            targets: '.hero-cta',
+            opacity: [0, 1],
+            scale: [0.8, 1],
+            duration: 1000,
+            easing: 'spring(1, 80, 10, 0)'
+        }, '-=600');
+
+        // Nav Dock appears on scroll
+        const navDock = document.querySelector('.nav-dock');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                navDock.classList.add('visible');
+            } else {
+                navDock.classList.remove('visible');
+            }
+        });
+
+        // 5. Magnetic Title Effect
+        const title = document.getElementById('title');
+        title.addEventListener('mousemove', (e) => {
+            const rect = title.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            
+            anime({
+                targets: title,
+                translateX: x * 0.08,
+                translateY: y * 0.08,
+                duration: 300,
+                easing: 'easeOutExpo'
+            });
+        });
+
+        title.addEventListener('mouseleave', () => {
+            anime({
+                targets: title,
+                translateX: 0,
+                translateY: 0,
+                duration: 600,
+                easing: 'spring(1, 80, 10, 0)'
+            });
+        });
+
+        // 6. Scroll-triggered Project Cards
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    anime({
+                        targets: entry.target,
+                        opacity: [0, 1],
+                        translateY: [40, 0],
+                        delay: index * 150,
+                        duration: 1200,
+                        easing: 'spring(1, 80, 10, 0)'
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card-wrapper').forEach(wrapper => {
+            observer.observe(wrapper);
+        });
+
+        // 7. Project Image Zoom on Hover
+        document.querySelectorAll('.project-card').forEach(card => {
+            const img = card.querySelector('.project-image');
+            
+            card.addEventListener('mouseenter', () => {
+                anime({
+                    targets: img,
+                    scale: 1.08,
+                    duration: 600,
+                    easing: 'spring(1, 80, 10, 0)'
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                anime({
+                    targets: img,
+                    scale: 1,
+                    duration: 600, 
+                    easing: 'spring(1, 80, 10, 0)'
+                });
+            });
+        });
+
+        // 8. Nav Dock Spring Animation
+        document.querySelectorAll('.nav-item').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                anime({
+                    targets: this,
+                    scale: 1.1,
+                    translateY: -3,
+                    duration: 400,
+                    easing: 'spring(1, 80, 10, 0)'
+                });
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                anime({
+                    targets: this,
+                    scale: 1,
+                    translateY: 0,
+                    duration: 400,
+                    easing: 'spring(1, 80, 10, 0)'
+                });
+            });
+        });
+
+        // 9. Smooth Scroll Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Main CTA scroll to projects
+        document.getElementById('main-cta').addEventListener('click', () => {
+            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 10. Horizontal Scroll on Wheel
+        const projectsGridWrap = document.querySelector('.projects-grid-wrap');
+        const projectsGrid = document.getElementById('projects-grid');
+        let isHoveringProjects = false;
+
+        projectsGridWrap.addEventListener('mouseenter', () => {
+            isHoveringProjects = true;
+        });
+
+        projectsGridWrap.addEventListener('mouseleave', () => {
+            isHoveringProjects = false;
+        });
+
+        projectsGridWrap.addEventListener('wheel', (e) => {
+            if (isHoveringProjects) {
+                e.preventDefault();
+                projectsGrid.scrollLeft += e.deltaY * 6;
+            }
+        }, { passive: false });
+
+        // 11. Add Projects (localStorage)
+        const PROJECTS_STORAGE_KEY = 'portfolio.projects.v1';
+        const addProjectBtn = document.getElementById('add-project-btn');
+        const projectModal = document.getElementById('project-modal');
+        const closeProjectModalBtn = document.getElementById('close-project-modal');
+        const projectForm = document.getElementById('project-form');
+        const clearSavedProjectsBtn = document.getElementById('clear-saved-projects');
+
+        function safeUrlToFaviconCss(url) {
+            try {
+                const u = new URL(url);
+                return `url('https://www.google.com/s2/favicons?sz=512&domain_url=${encodeURIComponent(u.origin)}')`;
+            } catch {
+                return 'none';
+            }
+        }
+
+        function parseTags(tagsValue) {
+            if (!tagsValue) return [];
+            return tagsValue
+                .split(',')
+                .map(t => t.trim())
+                .filter(Boolean)
+                .slice(0, 6)
+                .map(t => t.toUpperCase());
+        }
+
+        function setModalOpen(open) {
+            projectModal.classList.toggle('is-open', open);
+            projectModal.setAttribute('aria-hidden', open ? 'false' : 'true');
+            document.body.classList.toggle('modal-open', open);
+            if (open) {
+                const titleInput = projectForm.querySelector('input[name="title"]');
+                titleInput?.focus();
+            }
+        }
+
+        function loadSavedProjects() {
+            try {
+                const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveProjects(projects) {
+            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(projects));
+        }
+
+        function wireProjectCard(card) {
+            // Cursor grow/shrink (matches existing behavior)
+            card.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(3)';
+                cursor.style.opacity = '0.6';
+                follower.style.transform = 'scale(1.5)';
+                follower.style.borderColor = 'rgba(255, 255, 255, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.opacity = '1';
+                follower.style.transform = 'scale(1)';
+                follower.style.borderColor = 'rgba(255, 255, 255, 0.8)';
+            });
+
+            // Hover image zoom (matches existing behavior)
+            const img = card.querySelector('.project-image');
+            if (img) {
+                card.addEventListener('mouseenter', () => {
+                    anime({ targets: img, scale: 1.08, duration: 600, easing: 'spring(1, 80, 10, 0)' });
+                });
+                card.addEventListener('mouseleave', () => {
+                    anime({ targets: img, scale: 1, duration: 600, easing: 'spring(1, 80, 10, 0)' });
+                });
+            }
+
+            // Scroll reveal observer - observe the wrapper
+            const wrapper = card.closest('.project-card-wrapper');
+            if (wrapper) {
+                observer.observe(wrapper);
+            }
+        }
+
+        function createProjectCard({ title, description, url, tags }, isDeletable = false, index = -1) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'project-card-wrapper';
+            wrapper.style.position = 'relative';
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'project-card';
+
+            const image = document.createElement('div');
+            image.className = 'project-image';
+            image.style.setProperty('--favicon-url', safeUrlToFaviconCss(url));
+
+            const content = document.createElement('div');
+            content.className = 'project-content';
+
+            const h3 = document.createElement('h3');
+            h3.className = 'project-title';
+            h3.textContent = title;
+
+            const p = document.createElement('p');
+            p.className = 'project-description';
+            p.textContent = description;
+
+            const tagsWrap = document.createElement('div');
+            tagsWrap.className = 'project-tags';
+            (tags || []).forEach(t => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.textContent = t;
+                tagsWrap.appendChild(span);
+            });
+
+            content.appendChild(h3);
+            content.appendChild(p);
+            content.appendChild(tagsWrap);
+            a.appendChild(image);
+            a.appendChild(content);
+
+            wrapper.appendChild(a);
+
+            if (isDeletable && index >= 0) {
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'project-delete-btn';
+                deleteBtn.type = 'button';
+                deleteBtn.innerHTML = '×';
+                deleteBtn.setAttribute('aria-label', 'Delete project');
+                deleteBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    deleteProject(index);
+                });
+                wrapper.appendChild(deleteBtn);
+            }
+
+            wireProjectCard(a);
+            return wrapper;
+        }
+
+        function deleteProject(index) {
+            const saved = loadSavedProjects();
+            if (index >= 0 && index < saved.length) {
+                saved.splice(index, 1);
+                saveProjects(saved);
+                // Remove all saved project cards and re-render
+                const wrappers = projectsGrid.querySelectorAll('.project-card-wrapper[data-saved="true"]');
+                wrappers.forEach(w => w.remove());
+                renderSavedProjects();
+            }
+        }
+
+        function renderSavedProjects() {
+            const saved = loadSavedProjects();
+            saved.forEach((project, index) => {
+                const wrapper = createProjectCard(project, true, index);
+                wrapper.setAttribute('data-saved', 'true');
+                projectsGrid.appendChild(wrapper);
+            });
+        }
+
+        renderSavedProjects();
+
+        addProjectBtn.addEventListener('click', () => setModalOpen(true));
+        closeProjectModalBtn.addEventListener('click', () => setModalOpen(false));
+        projectModal.addEventListener('click', (e) => {
+            const target = e.target;
+            if (target && target.getAttribute && target.getAttribute('data-close-modal') === 'true') {
+                setModalOpen(false);
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && projectModal.classList.contains('is-open')) setModalOpen(false);
+        });
+
+        projectForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(projectForm);
+            const title = String(formData.get('title') || '').trim();
+            const description = String(formData.get('description') || '').trim();
+            const url = String(formData.get('url') || '').trim();
+            const tags = parseTags(String(formData.get('tags') || ''));
+
+            if (!title || !description || !url) return;
+
+            const newProject = { title, description, url, tags };
+            const saved = loadSavedProjects();
+            saved.push(newProject);
+            saveProjects(saved);
+
+            const wrapper = createProjectCard(newProject, true, saved.length - 1);
+            wrapper.setAttribute('data-saved', 'true');
+            projectsGrid.appendChild(wrapper);
+
+            projectForm.reset();
+            setModalOpen(false);
+        });
+
+        clearSavedProjectsBtn.addEventListener('click', () => {
+            localStorage.removeItem(PROJECTS_STORAGE_KEY);
+            // Reload to remove appended cards reliably (keeps the static ones)
+            window.location.reload();
+        });
+    </script>
+</body>
+</html>
